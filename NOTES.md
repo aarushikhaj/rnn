@@ -7,8 +7,8 @@ PWA, personal newsfeed of Gmail emails labeled "Newsletters". Google sign-in, re
 
 ## Status
 - Hosted with GitHub Pages from the `main` branch. Pushing to `main` updates the app.
-- `js/config.js` has no Client ID yet, so the app shows sample newsletters.
-- Still to do: Google setup (Client ID, read-only Gmail, redirect address equal to the app's address including the final slash), then a sign-in test from a real iPhone home screen.
+- `js/config.js` has the Google Client ID (project "Aarushi RNN", in Testing mode; only listed test users can sign in). Empty it to see sample newsletters.
+- Google redirect address must equal the app address, including the final slash. Still to do: sign-in test from a real iPhone home screen.
 - Raise `VERSION` in `sw.js` with every change.
 
 ## Design decisions

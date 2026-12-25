@@ -1,5 +1,5 @@
 // Keeps the app itself on the phone so it opens offline. Raise the number whenever any file changes.
-const VERSION = 'newsfeed-2';
+const VERSION = 'newsfeed-3';
 const FILES = [
   './', 'app.css', 'manifest.webmanifest', 'js/app.js', 'js/art.js',
   'js/auth.js', 'js/clean.js', 'js/colors.js', 'js/config.js', 'js/dates.js',

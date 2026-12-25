@@ -2,7 +2,7 @@
 
 A personal, installable web page that shows the past week of Gmail messages labeled "Newsletters". No server, no build step: the files here are the app.
 
-- **js/config.js** holds the Google Client ID. While it is empty the app shows sample data.
+- **js/config.js** holds the Google Client ID. If it is empty the app shows sample data.
 - **js/auth.js** signs in by full-page redirect, with a copy-and-paste fallback if iOS returns to Safari instead of the Home Screen app.
 - **js/gmail.js** has every Gmail request; all are read-only.
 - **js/clean.js** strips and sanitizes email HTML, blocks remote images, and builds the reading page.
