@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RNN</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://gmail.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5ecd9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RNN">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="feed">
+  <h1 class="vh">RNN: Roo’s News Network</h1>
+  <span class="art header" aria-hidden="true"><i class="s"></i><i class="c"></i><i class="m"></i></span>
+  <p class="tagline" aria-hidden="true">Roo’s News Network</p>
+  <span class="art rule" aria-hidden="true"><i class="m"></i></span>
+  <div class="bar">
+    <p id="status" role="status"></p>
+    <button id="refresh" class="icon" aria-label="Refresh" hidden><span class="art refresh" aria-hidden="true"><i class="m"></i></span></button>
+  </div>
+  <div id="notice" class="notice" hidden>
+    <p id="notice-text"></p>
+    <button id="notice-button" class="main"></button>
+  </div>
+  <div id="paste" class="notice" hidden>
+    <p>If Google left you in Safari, tap Copy there, then come back here and paste.</p>
+    <input id="paste-input" aria-label="Sign-in code" placeholder="Paste sign-in code" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
+  <div id="days"></div>
+</main>
+
+<section id="welcome" class="screen" hidden>
+  <h1 class="vh">RNN: Roo’s News Network</h1>
+  <span class="art header" aria-hidden="true"><i class="s"></i><i class="c"></i><i class="m"></i></span>
+  <p class="tagline" aria-hidden="true">Roo’s News Network</p>
+  <span class="art rule" aria-hidden="true"><i class="m"></i></span>
+  <h2>Your newsletters, by day</h2>
+  <p>RNN shows the past week of emails you’ve labeled “Newsletters” in Gmail. It can read them, but it can’t change or delete anything.</p>
+  <p id="install-tip" hidden>On iPhone, add this page to your Home Screen before you sign in: tap Share, then Add to Home Screen. The Home Screen app signs in separately from Safari.</p>
+  <p id="welcome-error" class="error" role="alert"></p>
+  <button id="signin" class="main">Sign in with Google</button>
+</section>
+
+<section id="handoff" class="screen" hidden>
+  <h1>One more step</h1>
+  <p>Google signed you in, but opened this page outside your RNN app. Tap Copy, go back to RNN on your Home Screen, and paste the code there.</p>
+  <input id="handoff-code" readonly aria-label="Sign-in code">
+  <button id="handoff-copy" class="main">Copy sign-in code</button>
+  <p class="quiet">The code works for about an hour. Don’t share it with anyone.</p>
+</section>
+
+<article id="reader" hidden>
+  <div class="bar">
+    <button id="back" class="back"><span class="art arrow" aria-hidden="true"><i class="m"></i></span>Back</button>
+    <div id="images" class="images" hidden>
+      <span id="images-text"></span>
+      <button id="images-button">Load images</button>
+    </div>
+  </div>
+  <iframe id="body" title="Newsletter" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+</article>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
