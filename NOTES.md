@@ -3,12 +3,12 @@
 Explain things in plain language, one step at a time, and wait for confirmation before moving on.
 
 ## What it must do
-PWA, personal newsfeed of Gmail emails labeled "Newsletters". Google sign-in, read-only. One tile per email, tap opens a clean reading view. Grouped by day, newest first, today back through the same weekday last week. Saved on the phone for offline reading, removed from the app once older; never change or delete anything in Gmail. When access expires keep saved ones and show "Reconnect to refresh". Sanitize HTML, block remote images until tapped. No backend, AI or summaries. Sign-in must work from the iPhone home screen (full-page redirect, with a copy-and-paste fallback, both built; not yet tested on a real iPhone).
+PWA, personal newsfeed of Gmail emails labeled "Newsletters". Google sign-in, read-only. One tile per email, tap opens a clean reading view. Grouped by day, newest first, today back through the same weekday last week. Saved on the phone for offline reading, removed from the app once older; never change or delete anything in Gmail. When access expires keep saved ones and show "Reconnect to refresh". Sanitize HTML, remote images load when a newsletter is opened (owner's choice; `AUTO_IMAGES` in js/config.js, tracking pixels still removed). No backend, AI or summaries. Sign-in must work from the iPhone home screen (full-page redirect, with a copy-and-paste fallback, both built).
 
 ## Status
 - Hosted with GitHub Pages from the `main` branch. Pushing to `main` updates the app.
 - `js/config.js` has the Google Client ID (project "Aarushi RNN", in Testing mode; only listed test users can sign in). Empty it to see sample newsletters.
-- Google redirect address must equal the app address, including the final slash. Still to do: sign-in test from a real iPhone home screen.
+- Google redirect address must equal the app address, including the final slash. Sign-in works on the owner's phone.
 - Raise `VERSION` in `sw.js` with every change.
 
 ## Design decisions

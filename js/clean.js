@@ -2,7 +2,7 @@
 //  1. Parsed in an inert document: nothing runs and nothing loads.
 //  2. The sender's layout, styling, hidden text and tracking pixels are removed.
 //  3. DOMPurify has the final word on what survives, using a short allow-list.
-//  4. It is shown in a sandboxed frame with scripts off and its own policy that blocks remote images.
+//  4. It is shown in a sandboxed frame with scripts off and its own policy, which allows remote images only when the app asks for them.
 import DOMPurify from '../vendor/purify.js';
 
 const BLANK = /[\s\u00a0\u00ad\u034f\u061c\u180e\u200b-\u200f\u2060-\u2064\ufeff\u2007]+/g;

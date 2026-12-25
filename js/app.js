@@ -1,4 +1,4 @@
-import { CLIENT_ID } from './config.js';
+import { CLIENT_ID, AUTO_IMAGES } from './config.js';
 import { windowStart, dayKey, dayLabel, shortDate, longDate, time } from './dates.js';
 import { clean, frame, preview, sender } from './clean.js';
 import * as store from './store.js';
@@ -206,7 +206,7 @@ async function read(id) {
   paint();
   const top = { from: t.from, subject: t.subject, date: longDate(t.date), logo: logo(t) };
   current = b ? { ...b, subject: t.subject, top } : { top, plain: 'This newsletter could not be opened from this phone’s storage.' };
-  drawBody(false);
+  drawBody(AUTO_IMAGES && (SAMPLE || navigator.onLine)); // offline: keep the button, for when there is a connection again
   show('reader');
   $('back').focus({ preventScroll: true });
 }

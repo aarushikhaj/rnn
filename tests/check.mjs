@@ -9,11 +9,11 @@ const srv = http.createServer((q, r) => {
   let f = new URL(q.url, 'http://x').pathname.replace('/feed/', '') || 'index.html';
   if (!fs.existsSync(root + f)) { r.writeHead(404); return r.end(); }
   let b = fs.readFileSync(root + f);
-  if (f === 'js/config.js') b = String(b).replace(/CLIENT_ID = '.*'/, "CLIENT_ID = 'test-client'");
+  if (f === 'js/config.js') b = String(b).replace(/CLIENT_ID = '.*'/, "CLIENT_ID = 'test-client'").replace(/AUTO_IMAGES = \w+/, 'AUTO_IMAGES = ' + auto);
   r.writeHead(200, { 'content-type': types[f.split('.').pop()] || 'text/plain' }); r.end(b);
 }).listen(0);
 const URL_ = `http://localhost:${srv.address().port}/feed/`;
-let bad = 0;
+let bad = 0, auto = false; // most checks run with tap-to-load, the stricter setting
 const ok = (c, n) => { console.log(c ? 'pass' : 'FAIL', n); if (!c) bad++; };
 
 const day = 864e5, now = Date.now();
@@ -137,6 +137,23 @@ await page.reload(); await page.waitForSelector('.tile');
 const left = await page.evaluate(() => new Promise(r => { indexedDB.open('newsfeed').onsuccess = e => { const t = e.target.result.transaction(['tiles', 'bodies']); const a = t.objectStore('tiles').getAllKeys(), b = t.objectStore('bodies').getAllKeys(); t.oncomplete = () => r([a.result, b.result]); }; }));
 ok(JSON.stringify(left) === '[["evil","latin"],["evil","latin"]]', 'next day, the oldest is removed from the phone: ' + JSON.stringify(left));
 ok(gmail.every(([m]) => m === 'GET'), 'still only read-only requests');
+
+// Pictures load by themselves
+auto = true; remote = [];
+const self = await fresh();
+await self.page.goto(URL_); await self.page.click('#signin'); await self.page.waitForSelector('.tile'); await self.page.waitForSelector('#refresh:not([disabled])');
+await self.page.waitForTimeout(500);
+ok(remote.length === 0, 'the feed itself loads no pictures: ' + remote);
+await self.page.locator('.tile').first().click();
+for (let i = 0; i < 50 && remote.length < 2; i++) await self.page.waitForTimeout(100);
+await self.page.waitForTimeout(500);
+ok(remote.length === 2 && remote.every(u => /^https:\/\/pics.test\/(one|two)/.test(u)) && await self.page.isHidden('#images'), 'opening loads the pictures only, never trackers: ' + remote);
+ok(await self.page.evaluate(() => window.PWN) === undefined, 'hostile email still runs no code');
+await self.page.evaluate(() => navigator.serviceWorker.ready);
+await self.page.click('#back'); await self.page.locator('.tile').first().waitFor();
+await self.ctx.setOffline(true); await self.page.locator('.tile').first().click(); await self.page.frameLocator('#body').locator('text=Hello').waitFor();
+ok(await self.page.isVisible('#images-button'), 'offline, the text opens and Load images is offered');
+await self.ctx.setOffline(false); auto = false; remote = [];
 
 // iPhone returns to Safari instead of the Home Screen app
 const app = await fresh(), safari = await fresh();
